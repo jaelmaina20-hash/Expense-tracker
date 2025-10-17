@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <script src="https://kit.fontawesome.com/c99f400fec.js" crossorigin="anonymous"></script>
+      <link href="src/output.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-l from-green-500 to-blue-500 py-8 px-4">
+    <!-- header -->
+     <div class="mb-4">
+        <h1 class="mt-3 text-4xl font-bold text-center">Expense Tracker</h1>
+        <p class="text-center">Track your daily expenses by the tap of a button</p>       
+    </div>
+
+     <!-- form -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-7">
+        
+            <div class="border border-radius rounded-lg flex flex-col p-6 bg-white">
+                <h2 class="text-2xl font-semibold mb-4">Add Expense</h2>
+                <form id="expense-form">
+                <div>
+                    <label for="expense-desc" class="mb-1 font-semibold">Expense Description</label>
+                    <input type="text" id="expense-desc" placeholder="e.g. Client lunch, Court fees, Office supplies" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 mb-4">
+                </div>    
+                <div>
+                    <label for="amount" class="mb-1 font-semibold">Amount (Ksh)</label>
+                    <input type="number" id="amount" placeholder="Enter Amount" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 mb-4">
+                </div>
+                <div>
+                    <label for="category" class="mb-1 font-semibold">Category</label>
+                    <select id="category" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 mb-4">
+                        <option value="business">Business</option>
+                        <option value="transport">Transportation</option>
+                        <option value="meals">Meals & Entertainment</option>
+                        <option value="office">Office Supplies</option>
+                        <option value="legal">Legal Fees</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div>
+                    <button type="submit" class="w-full bg-gradient-to-r from-green-500 to-blue-600 text-white py-3 rounded-lg font-medium hover:from-green-600 hover:to-blue-700 flex items-center justify-center mb-4">Add Expense</button>
+                </div>
+                
+            </form>
+            </div>
+            
+
+            <!-- expense list -->
+            <div class="border border-radius rounded-lg flex flex-col items-center gap-4 p-6 bg-white">
+                <div class="flex justify-between items-center w-full">
+                    <h2 class="text-2xl font-semibold">Today's Expenses</h2>
+                    <button id="reset-btn" class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 flex items-center gap-2">Reset all</button>
+              </div> <br> <br>
+                <p class="text-center">No expenses added yet. Start by adding your first expense!</p>
+           </div>
+        </div>
+        <div id="expense-list"> <!--expense list will go here--> </div>
+            <!-- Stats -->
+            <div class="flex flex-col lg:flex-row gap-4 justify-center">
+                    <div class="border border-radius rounded-lg flex flex-col gap-4 w-full lg:w-120 p-6 bg-white">
+                        <h2 class="text-2xl font-semibold">Today's Stats</h2>
+                        <div class="flex justify-between items-center">
+                            <span>Total Expenses</span>
+                            <span id="total-amount" class="font-bold">Ksh 0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>Number of Expenses</span>
+                            <span id="expense-count">0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>Average Expense</span>
+                            <span id="avg-expense">Ksh 0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>Largest Expense</span>
+                            <span id="largest-expense">-</span>
+                        </div>                    
+                    </div>
+                    
+
+                    <!-- Quick add -->
+                     <div class="border border-radius rounded-lg flex flex-col w-full lg:w-120 p-6 bg-white">
+                        <h2 class="text-2xl font-semibold mb-4">Quick Add Common Expenses</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"> 
+                            <button class="bg-gray-50 rounded-lg shadow-sm hover:shadow-md transition-shadow flex flex-col items-center p-5" data-desc="Client Lunch" data-amount="75" data-category="meals">
+                            <span>Client Lunch</span>
+                            <span>Ksh 75</span>
+                            </button>
+                            
+                            <button class="bg-gray-50 rounded-lg shadow-sm hover:shadow-md transition-shadow flex flex-col items-center p-5" data-desc="Uber/Taxi" data-amount="35" data-category="transport">
+                            <span>Uber/Taxi</span>
+                            <span>Ksh 35</span>
+                            </button>
+                            
+                            <button class="bg-gray-50 rounded-lg shadow-sm hover:shadow-md transition-shadow flex flex-col items-center p-5" data-desc="Office Supplies" data-amount="45" data-category="office">
+                            <span>Office Supplies</span>
+                            <span>Ksh 45</span>
+                            </button>
+                            
+                            <button class="bg-gray-50 rounded-lg shadow-sm hover:shadow-md transition-shadow flex flex-col items-center p-5" data-desc="Printing Fees" data-amount="28" data-category="legal">
+                            <span>Printing Fees</span>
+                            <span>Ksh 28</span>
+                            </button>
+                    </div>
+                       
+                    </div>
+                    
+            </div> 
+             
+        
+         <script src="script.js"></script>
+        </body>
+</html>
